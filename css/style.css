@@ -1,0 +1,896 @@
+/* Basic setup for the whole page */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F7F3E8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 1. Header */
+header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1000px;
+    z-index: 10;
+    box-sizing: border-box;
+    border: 1px solid #F7F3E8;
+    border-radius: 40px;
+    /* background: #00776d; */
+    background: rgba(0, 0, 0, 0.3);
+    color: #F7F3E8;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    /* menu goes under the logo on small screens */
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #f3c54f;
+    /* only HIGHKING is gold */
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+nav a:hover {
+    color: #f3c54f;
+}
+
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-icon {
+    display: none;
+}
+
+/* 2. Hero */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    color: #F7F3E8;
+    padding: 160px 90px 80px;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -1;
+}
+
+/* dark layer on the photo, darker on the left where the text is */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.2));
+    z-index: -1;
+}
+
+.hero-image {
+    z-index: -2;
+    /* photo stays under the dark layer */
+}
+
+/* soft shadow makes the text easier to read */
+.hero-text {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-text {
+    max-width: 755px;
+    animation: fade-up 1s ease both;
+    /* whole text fades up */
+}
+
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 64px;
+    margin: 16px 0;
+}
+
+.hero .label {
+    color: #D4B25C;
+}
+
+.hero .intro {
+    margin-bottom: 52px;
+    /* space between the text and the buttons */
+}
+
+.button {
+    background: #D4B25C;
+    color: #2B2B2B;
+    padding: 14px 28px;
+    margin-right: 24px;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+}
+
+.more-link {
+    border-bottom: 1px solid #D4B25C;
+}
+
+/* animations */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* "Arba Minch": letters appear one by one, again and again */
+.hero h1 span {
+    color: #D4B25C;
+}
+
+.hero h1 span i {
+    font-style: normal;
+    opacity: 0;
+    animation: type-letter 6s infinite;
+    animation-delay: calc(var(--i) * 0.2s);
+    /* each letter waits a bit longer */
+}
+
+
+@keyframes type-letter {
+    0% {
+        opacity: 0;
+    }
+
+    1% {
+        opacity: 1;
+    }
+
+    /* letter appears */
+    85% {
+        opacity: 1;
+    }
+
+    /* stays */
+    86% {
+        opacity: 0;
+    }
+
+    /* disappears, then repeats */
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* 2.1 Quick facts: at the bottom of the hero */
+.facts {
+    position: absolute;
+    bottom: 30px;
+    left: 90px;
+    right: 90px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 24px 0;
+    background: rgba(247, 243, 232, 0.95);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.facts div {
+    padding: 0 16px;
+}
+
+.facts div+div {
+    border-left: 1px solid #D4B25C;
+}
+
+.facts h2 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    color: #1F3D2B;
+}
+
+.facts p {
+    margin: 6px 0 0;
+    color: #8A6A1F;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* numbers count from 1 to --end when the page loads */
+@property --num {
+    syntax: "<integer>";
+    initial-value: 1;
+    inherits: false;
+}
+
+.facts h2 {
+    counter-reset: num var(--num);
+    animation: count 2.5s ease-out both;
+}
+
+.facts h2::before {
+    content: counter(num);
+}
+
+.facts h2::after {
+    content: var(--suffix, "+");
+}
+
+@keyframes count {
+    from {
+        --num: 1;
+    }
+
+    to {
+        --num: var(--end);
+    }
+}
+
+/* numbers count from 1 to --end when the page loads */
+@property --num {
+    syntax: "<integer>";
+    initial-value: 1;
+    inherits: false;
+}
+
+.facts h2 {
+    counter-reset: num var(--num);
+    animation: count 2.5s ease-out both;
+}
+
+.facts h2::before {
+    content: counter(num);
+}
+
+.facts h2::after {
+    content: var(--suffix, "+");
+}
+
+@keyframes count {
+    from {
+        --num: 1;
+    }
+
+    to {
+        --num: var(--end);
+    }
+}
+
+/* numbers count from 1 to --end when the page loads */
+@property --num {
+    syntax: "<integer>";
+    initial-value: 1;
+    inherits: false;
+}
+
+.facts h2 {
+    counter-reset: num var(--num);
+    animation: count 2.5s ease-out both;
+}
+
+.facts h2::before {
+    content: counter(num);
+}
+
+.facts h2::after {
+    content: var(--suffix, "+");
+}
+
+/* "+" unless --suffix is empty */
+
+@keyframes count {
+    from {
+        --num: 1;
+    }
+
+    to {
+        --num: var(--end);
+    }
+}
+
+/* 3. Welcome */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 80px 32px;
+}
+
+/* Text container */
+.about .div1 {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Image container */
+.about .div2 {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Image */
+.about .div2 img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+    /* border-radius: 12px; */
+}
+
+/* Heading */
+h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #00776d;
+}
+
+/* Words */
+.left-border {
+    border-left: 2px solid #D4B25C;
+    padding-left: 5px;
+}
+
+.words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: #1F3D2B;
+    font-weight: bold;
+}
+
+/* Responsive design */
+/* @media (max-width: 768px) {} */
+
+
+/* 4. Destinations */
+.destination {
+    background: #EFE9D8;
+    padding: 80px 32px;
+}
+
+/* heading on the left, link on the right */
+.destination-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 0px;
+}
+
+/* cards in a grid: as many as fit, each at least 250px wide */
+.places-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    /* margin-top: 0px; */
+}
+
+.places {
+    background: white;
+    padding-bottom: 16px;
+}
+
+.places .colored {
+    color: #D4B25C;
+    font-size: 14px;
+}
+
+.places img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.places h3,
+.places p {
+    margin: 8px 20px;
+}
+
+
+
+/* 5. History and Culture (same layout as Welcome) */
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding: 80px 32px;
+}
+
+.about div {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about img {
+    flex: 1;
+    min-width: 300px;
+    max-width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #1F3D2B;
+}
+
+.label {
+    color: #8A6A1F;
+    /* text-transform: uppercase; */
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+/* .hero .label {
+    color: #D4B25C;
+} */
+
+/* 6. Gallery */
+.gallery {
+    background: #EFE9D8;
+    color: #F7F3E8;
+    padding: 80px 32px;
+}
+
+.gallery-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 0px;
+}
+
+/* photos in a grid: as many as fit, each at least 250px wide */
+.photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 5px 0;
+}
+
+.photos img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.photos img:hover {
+    transform: scale(1.05);
+    opacity: 0.5;
+}
+
+.gallery a {
+    color: #D4B25C;
+    display: flex;
+    justify-content: end;
+}
+
+
+
+/* 7. Travel Information */
+.travel {
+    padding: 80px 32px;
+}
+
+.travel-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 0px;
+}
+
+/* boxes in a grid: as many as fit, each at least 250px wide */
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin: 5px 0;
+}
+
+.info {
+    background: white;
+    padding: 24px;
+    border-left: 3px solid #D4B25C;
+}
+
+/* .travel .label {
+    color: #8A6A1F;
+} */
+
+
+
+
+/* 8. Footer */
+footer {
+    background: #EFE9D8;
+    color: #373737;
+    padding: 48px 32px 16px;
+}
+
+/* three groups side by side, wrapping on small screens */
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+footer nav {
+    flex-direction: column;
+    /* links one under another */
+}
+
+.copyright {
+    border-top: 1px solid #24382C;
+    margin-top: 32px;
+    padding-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+
+
+/* =========================================================
+   RESPONSIVE – media queries
+   ========================================================= */
+
+/* ---------- Laptops / large tablets (max 1024px) ---------- */
+@media (max-width: 1024px) {
+    .hero {
+        padding: 150px 48px 70px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .about,
+    .destination,
+    .gallery,
+    .travel {
+        padding: 64px 28px;
+    }
+
+    .about {
+        gap: 32px;
+    }
+
+    .about img {
+        height: auto;
+    }
+
+    .facts {
+        left: 48px;
+        right: 48px;
+    }
+}
+
+/* ---------- Tablets (max 768px) ---------- */
+@media (max-width: 768px) {
+
+    /* Header: logo on top, menu centered below */
+    header {
+        top: 10px;
+        width: 94%;
+        padding: 12px 18px;
+        border-radius: 28px;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    header nav {
+        justify-content: center;
+        gap: 6px 16px;
+        font-size: 15px;
+    }
+
+    /* Hero */
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 190px 28px 70px;
+    }
+
+    .hero-image {
+        object-fit: cover;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    /* Welcome + Culture: image goes under the text, full width */
+    .about div,
+    .about img {
+        flex: 1 1 auto;
+        min-width: 0;
+    } 
+
+     .about img {
+        height: 320px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .places img {
+        height: 180px;
+    }
+
+    .photos img {
+        height: 210px;
+    }
+
+    /* Footer: stack the groups */
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .facts {
+        position: static;
+        margin-top: 40px;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 24px;
+    }
+
+    .facts div:nth-child(3) {
+        border-left: none;
+    }
+
+    .about {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .about .div1,
+    .about .div2 {
+        width: 100%;
+        min-width: 0;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+}
+
+/* ---------- Phones (max 480px) ---------- */
+@media (max-width: 480px) {
+
+    header {
+        width: 96%;
+        padding: 10px 12px;
+        border-radius: 22px;
+    }
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    header nav {
+        gap: 4px 12px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 200px 20px 60px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    /* Buttons stack and are easy to tap */
+    .button {
+        display: block;
+        text-align: center;
+        margin: 20px 0 16px;
+    }
+
+    .more-link {
+        display: inline-block;
+    }
+
+    .about,
+    .destination,
+    .gallery,
+    .travel {
+        padding: 48px 16px;
+    }
+
+    /* .about img {
+        height: auto;
+    } */
+
+    h2 {
+        font-size: 26px;
+    }
+
+    /* "Landscapes / Culture / Hospitality" wrap nicely */
+    .words {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    /* Cards and photos: one per row */
+    .places-container,
+    .photos,
+    .info-container {
+        grid-template-columns: 1fr;
+    }
+
+    .photos img {
+        height: 220px;
+    }
+
+    footer {
+        padding: 36px 16px 16px;
+        text-align: center;
+    }
+
+    footer nav {
+        align-items: center;
+    }
+
+    .facts h2 {
+        font-size: 30px;
+    }
+}
+
+/* ---------- Touch screens have no hover ---------- */
+@media (hover: none) {
+    nav a:hover {
+        color: inherit;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header {
+        justify-content: space-between;
+        /* logo left, icon right */
+        text-align: left;
+        flex-wrap: wrap;
+        padding: 8px 12px 8px 20px;
+        background: rgba(20, 40, 30, 0.8);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    /* The 3-dash icon */
+    .menu-icon {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+    }
+
+    .menu-icon span {
+        display: block;
+        width: 26px;
+        height: 3px;
+        background: #F7F3E8;
+        border-radius: 2px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* Icon becomes an X when open */
+    .menu-toggle:checked+.menu-icon span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle:checked+.menu-icon span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked+.menu-icon span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Keyboard focus ring */
+    .menu-toggle:focus-visible+.menu-icon {
+        outline: 2px solid #f3c54f;
+        border-radius: 8px;
+    }
+
+    /* Menu: hidden until the icon is tapped */
+    header nav {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 0;
+        font-size: 16px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+
+    header nav a {
+        width: 100%;
+        padding: 12px 0;
+        border-top: 1px solid rgba(247, 243, 232, 0.2);
+    }
+
+    .menu-toggle:checked~nav {
+        max-height: 400px;
+        opacity: 1;
+        margin-top: 8px;
+    }
+
+    /* The header is now one row, so the hero needs less top space */
+    .hero {
+        padding-top: 130px;
+    }
+
+    .about img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+}
