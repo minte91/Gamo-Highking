@@ -3,6 +3,11 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: 90px;
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -37,6 +42,7 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 16px;
+    animation: fade-up 1s ease both;
 }
 
 .logo {
@@ -88,6 +94,7 @@ nav a:hover {
     height: 100%;
     display: block;
     z-index: -1;
+    /* animation: fade-up 1s ease both; */
 }
 
 /* dark layer on the photo, darker on the left where the text is */
@@ -216,6 +223,7 @@ nav a:hover {
     background: rgba(247, 243, 232, 0.95);
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fade-up 1s ease both;
 }
 
 .facts div {
@@ -361,6 +369,8 @@ nav a:hover {
     height: auto;
     display: block;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+    border-top: 3px solid #D4B25C;
+    border-radius: 12px;
     /* border-radius: 12px; */
 }
 
@@ -410,12 +420,23 @@ h2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 24px;
+
     /* margin-top: 0px; */
 }
 
 .places {
     background: white;
     padding-bottom: 16px;
+    transition: transform 0.3s ease;
+    border-top: 3px solid #D4B25C;
+    border-radius: 12px;
+}
+
+
+@media (hover: hover) {
+    .places:hover {
+        transform: translateY(-8px);
+    }
 }
 
 .places .colored {
@@ -427,6 +448,8 @@ h2 {
     width: 100%;
     height: auto;
     object-fit: cover;
+
+    border-radius: 12px;
 }
 
 .places h3,
@@ -456,6 +479,15 @@ h2 {
     max-width: 100%;
     height: 450px;
     object-fit: cover;
+    transition: transform 0.3s ease;
+    border-top: 3px solid #D4B25C;
+    border-radius: 12px;
+}
+
+@media (hover: hover) {
+    .about img:hover {
+        transform: translateY(-8px);
+    }
 }
 
 h2 {
@@ -494,18 +526,30 @@ h2 {
 /* photos in a grid: as many as fit, each at least 250px wide */
 .photos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: 16px;
     margin: 5px 0;
 }
 
 .photos img {
-    width: 100%;
+    /* width: 100%;
     height: 250px;
+    object-fit: cover; */
+    /* position: absolute; */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    /* every tile has the same shape, even for tall (portrait) photos */
     object-fit: cover;
+    object-position: center 30%;
+    /* crop from the bottom so heads and tops stay in view */
+    display: block;
 }
 
 .photos img:hover {
+    cursor: pointer;
     transform: scale(1.05);
     opacity: 0.5;
 }
@@ -543,7 +587,33 @@ h2 {
 .info {
     background: white;
     padding: 24px;
-    border-left: 3px solid #D4B25C;
+    border-top: 3px solid #D4B25C;
+    border-radius: 12px;
+}
+
+
+.travel-intro {
+    max-width: 700px;
+    margin: 0 0 24px;
+    line-height: 1.6;
+    color: #373737;
+}
+
+.info h3 {
+    margin-top: 0;
+}
+
+.info p {
+    line-height: 1.6;
+}
+
+.info ul {
+    margin: 16px 0 0;
+    padding-left: 18px;
+    color: #8A6A1F;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 /* .travel .label {
@@ -583,15 +653,15 @@ footer nav {
 
 
 
-
 /* =========================================================
    RESPONSIVE – media queries
+   (order matters: biggest screen first, smallest last)
    ========================================================= */
 
 /* ---------- Laptops / large tablets (max 1024px) ---------- */
 @media (max-width: 1024px) {
     .hero {
-        padding: 150px 48px 70px;
+        padding: 150px 48px 210px;
     }
 
     .hero h1 {
@@ -626,188 +696,7 @@ footer nav {
     header {
         top: 10px;
         width: 94%;
-        padding: 12px 18px;
         border-radius: 28px;
-        justify-content: center;
-        text-align: center;
-        gap: 8px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    header nav {
-        justify-content: center;
-        gap: 6px 16px;
-        font-size: 15px;
-    }
-
-    /* Hero */
-    .hero {
-        height: auto;
-        min-height: 100vh;
-        padding: 190px 28px 70px;
-    }
-
-    .hero-image {
-        object-fit: cover;
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-
-    /* Welcome + Culture: image goes under the text, full width */
-    .about div,
-    .about img {
-        flex: 1 1 auto;
-        min-width: 0;
-    } 
-
-     .about img {
-        height: 320px;
-    }
-
-    h2 {
-        font-size: 30px;
-    }
-
-    .places img {
-        height: 180px;
-    }
-
-    .photos img {
-        height: 210px;
-    }
-
-    /* Footer: stack the groups */
-    .footer-top {
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .facts {
-        position: static;
-        margin-top: 40px;
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 24px;
-    }
-
-    .facts div:nth-child(3) {
-        border-left: none;
-    }
-
-    .about {
-        flex-direction: column;
-        padding: 40px 20px;
-    }
-
-    .about .div1,
-    .about .div2 {
-        width: 100%;
-        min-width: 0;
-    }
-
-    h2 {
-        font-size: 28px;
-    }
-}
-
-/* ---------- Phones (max 480px) ---------- */
-@media (max-width: 480px) {
-
-    header {
-        width: 96%;
-        padding: 10px 12px;
-        border-radius: 22px;
-    }
-
-    .logo {
-        font-size: 18px;
-        letter-spacing: 1px;
-    }
-
-    header nav {
-        gap: 4px 12px;
-        font-size: 13px;
-    }
-
-    .hero {
-        padding: 200px 20px 60px;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    /* Buttons stack and are easy to tap */
-    .button {
-        display: block;
-        text-align: center;
-        margin: 20px 0 16px;
-    }
-
-    .more-link {
-        display: inline-block;
-    }
-
-    .about,
-    .destination,
-    .gallery,
-    .travel {
-        padding: 48px 16px;
-    }
-
-    /* .about img {
-        height: auto;
-    } */
-
-    h2 {
-        font-size: 26px;
-    }
-
-    /* "Landscapes / Culture / Hospitality" wrap nicely */
-    .words {
-        flex-wrap: wrap;
-        gap: 12px 20px;
-    }
-
-    /* Cards and photos: one per row */
-    .places-container,
-    .photos,
-    .info-container {
-        grid-template-columns: 1fr;
-    }
-
-    .photos img {
-        height: 220px;
-    }
-
-    footer {
-        padding: 36px 16px 16px;
-        text-align: center;
-    }
-
-    footer nav {
-        align-items: center;
-    }
-
-    .facts h2 {
-        font-size: 30px;
-    }
-}
-
-/* ---------- Touch screens have no hover ---------- */
-@media (hover: none) {
-    nav a:hover {
-        color: inherit;
-    }
-}
-
-@media (max-width: 768px) {
-
-    header {
         justify-content: space-between;
         /* logo left, icon right */
         text-align: left;
@@ -816,6 +705,11 @@ footer nav {
         background: rgba(20, 40, 30, 0.8);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
+        gap: 0;
+    }
+
+    .logo {
+        font-size: 20px;
     }
 
     /* The 3-dash icon */
@@ -868,7 +762,8 @@ footer nav {
         max-height: 0;
         overflow: hidden;
         opacity: 0;
-        transition: max-height 0.4s ease, opacity 0.3s ease;
+        visibility: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease, visibility 0.4s;
     }
 
     header nav a {
@@ -880,17 +775,191 @@ footer nav {
     .menu-toggle:checked~nav {
         max-height: 400px;
         opacity: 1;
+        visibility: visible;
         margin-top: 8px;
     }
 
-    /* The header is now one row, so the hero needs less top space */
+    /* Hero */
     .hero {
-        padding-top: 130px;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        /* The header is now one row, so the hero needs less top space */
+        padding: 130px 28px 70px;
+    }
+
+    .hero-image {
+        object-fit: cover;
+    }
+
+    /* text now spans the full width, so the dark layer is even */
+    .hero::before {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.7));
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    /* Welcome + Culture: image goes under the text, full width */
+    .about div,
+    .about img {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .about {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .about .div1,
+    .about .div2 {
+        width: 100%;
+        min-width: 0;
     }
 
     .about img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .places img {
+        aspect-ratio: 16 / 10;
+    }
+
+    /* Footer: stack the groups */
+    .footer-top {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .facts {
+        position: static;
+        margin-top: 40px;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 24px;
+    }
+
+    .facts div:nth-child(3) {
+        border-left: none;
+    }
 }
+
+/* ---------- Phones (max 480px) ---------- */
+@media (max-width: 480px) {
+
+    header {
+        width: 96%;
+        padding: 8px 10px 8px 16px;
+        border-radius: 22px;
+    }
+
+    .logo {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+
+    header nav {
+        font-size: 15px;
+    }
+
+    .hero {
+        padding: 120px 20px 60px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    /* Buttons stack and are easy to tap */
+    .button {
+        display: block;
+        text-align: center;
+        margin: 20px 0 16px;
+    }
+
+    .more-link {
+        display: inline-block;
+    }
+
+    .about,
+    .destination,
+    .gallery,
+    .travel {
+        padding: 48px 16px;
+    }
+
+    /* .about img {
+        height: auto;
+    } */
+
+    h2 {
+        font-size: 26px;
+    }
+
+    /* "Landscapes / Culture / Hospitality" wrap nicely */
+    .words {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    /* Cards: one per row */
+    .places-container,
+    .info-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Photos: two per row, square tiles (24 photos stay short to scroll) */
+    .photos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .photos img {
+        aspect-ratio: 1 / 1;
+    }
+
+    footer {
+        padding: 36px 16px 16px;
+        text-align: center;
+    }
+
+    footer nav {
+        align-items: center;
+    }
+
+    .facts h2 {
+        font-size: 30px;
+    }
+
+    .facts div {
+        padding: 0 8px;
+    }
+
+    .facts p {
+        letter-spacing: 1px;
+        font-size: 12px;
+    }
+}
+
+/* ---------- Touch screens have no hover ---------- */
+@media (hover: none) {
+    nav a:hover {
+        color: inherit;
+    }
+
+    .photos img:hover {
+        transform: none;
+        opacity: 1;
+    }
+
+    .button:hover {
+        transform: none;
+    }
 }
