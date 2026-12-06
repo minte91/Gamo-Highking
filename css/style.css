@@ -3,6 +3,10 @@
     box-sizing: border-box;
 }
 
+[lang="gmv"] {
+    font-style: italic;
+}
+
 html {
     scroll-padding-top: 90px;
     scroll-behavior: smooth;
@@ -79,11 +83,14 @@ nav a:hover {
 
 /* 2. Hero */
 .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 160px 90px 210px;
     position: relative;
     height: 100vh;
     width: 100%;
     color: #F7F3E8;
-    padding: 160px 90px 80px;
+    /* padding: 160px 90px 80px; */
 }
 
 .hero-image {
@@ -354,6 +361,10 @@ nav a:hover {
     min-width: 300px;
 }
 
+.about .div1 .label {
+    color: #D4B25C;
+}
+
 /* Image container */
 .about .div2 {
     flex: 1;
@@ -369,7 +380,7 @@ nav a:hover {
     height: auto;
     display: block;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
-    border-top: 3px solid #D4B25C;
+    border-top: 5px solid #D4B25C;
     border-radius: 12px;
     /* border-radius: 12px; */
 }
@@ -378,7 +389,7 @@ nav a:hover {
 h2 {
     font-family: Georgia, serif;
     font-size: 36px;
-    color: #00776d;
+    color: #000000;
 }
 
 /* Words */
@@ -391,7 +402,7 @@ h2 {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
-    color: #1F3D2B;
+    /* color: #1F3D2B; */
     font-weight: bold;
 }
 
@@ -428,7 +439,7 @@ h2 {
     background: white;
     padding-bottom: 16px;
     transition: transform 0.3s ease;
-    border-top: 3px solid #D4B25C;
+    border-top: 5px solid #D4B25C;
     border-radius: 12px;
 }
 
@@ -457,55 +468,60 @@ h2 {
     margin: 8px 20px;
 }
 
+.destination .label {
+    color: #D4B25C;
+}
 
 
-/* 5. History and Culture (same layout as Welcome) */
-.about {
+
+/* 5. History and Culture (zigzag: text/photo, photo/text, ...) */
+.culture {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 48px;
+    flex-direction: column;
+    gap: 64px;
     padding: 80px 32px;
 }
 
-.about div {
-    flex: 1;
-    min-width: 300px;
+.culture-row {
+    display: flex;
+    align-items: center;
+    gap: 48px;
 }
 
-.about img {
-    flex: 1;
-    min-width: 300px;
-    max-width: 100%;
-    height: 450px;
+/* every second row: photo on the left, text on the right */
+.culture-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.culture-text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.culture-text p {
+    line-height: 1.6;
+}
+
+.culture-text .label {
+    color: #D4B25C;
+}
+
+.culture img {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    height: 400px;
     object-fit: cover;
-    transition: transform 0.3s ease;
-    border-top: 3px solid #D4B25C;
+    border-top: 5px solid #D4B25C;
     border-radius: 12px;
+    transition: transform 0.3s ease;
 }
 
 @media (hover: hover) {
-    .about img:hover {
+    .culture img:hover {
         transform: translateY(-8px);
     }
 }
-
-h2 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    color: #1F3D2B;
-}
-
-.label {
-    color: #8A6A1F;
-    /* text-transform: uppercase; */
-    letter-spacing: 3px;
-    font-size: 14px;
-}
-
-/* .hero .label {
-    color: #D4B25C;
-} */
 
 /* 6. Gallery */
 .gallery {
@@ -550,14 +566,19 @@ h2 {
 
 .photos img:hover {
     cursor: pointer;
-    transform: scale(1.05);
-    opacity: 0.5;
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    z-index: 1;
 }
 
 .gallery a {
     color: #D4B25C;
     display: flex;
     justify-content: end;
+}
+
+.gallery .label {
+    color: #D4B25C;
 }
 
 
@@ -589,6 +610,7 @@ h2 {
     padding: 24px;
     border-top: 3px solid #D4B25C;
     border-radius: 12px;
+    transition: transform 0.3s ease;
 }
 
 
@@ -616,16 +638,107 @@ h2 {
     line-height: 1.8;
 }
 
-/* .travel .label {
-    color: #8A6A1F;
-} */
+.travel .label,
+.culture .label {
+    color: #D4B25C;
+}
+
+/* 8. Contact */
+.contact-us {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 80px 32px;
+    background: #EFE9D8;
+}
+
+.contact-us h2 {
+    /* text-transform: uppercase; */
+    margin: 8px 0 16px;
+}
+
+.contact-us-info>p {
+    line-height: 1.6;
+    max-width: 480px;
+}
+
+/* each detail: gold line on the left, no icons */
+.contact-item {
+    border-left: 3px solid #D4B25C;
+    padding-left: 16px;
+    margin-top: 24px;
+}
+
+.contact-item h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    /* color: #1F3D2B; */
+}
+
+.contact-item p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    /* color: #373737; */
+    overflow-wrap: anywhere;
+}
+
+/* the white form card */
+.contact-us-form {
+    background: white;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.contact-us-form input,
+.contact-us-form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #1F3D2B;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.contact-us-form input:focus,
+.contact-us-form textarea:focus {
+    outline: 2px solid #D4B25C;
+    border-color: transparent;
+}
+
+.contact-us-form textarea {
+    resize: vertical;
+}
+
+.contact-us-form button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 4px;
+    background: #D4B25C;
+    color: #2B2B2B;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact-us-form button:hover {
+    background: #c4a24d;
+}
+
+
 
 
 
 
 /* 8. Footer */
 footer {
-    background: #EFE9D8;
+    /* background: #EFE9D8; */
     color: #373737;
     padding: 48px 32px 16px;
 }
@@ -661,7 +774,7 @@ footer nav {
 /* ---------- Laptops / large tablets (max 1024px) ---------- */
 @media (max-width: 1024px) {
     .hero {
-        padding: 150px 48px 210px;
+        min-height: 80svh;
     }
 
     .hero h1 {
@@ -848,6 +961,11 @@ footer nav {
 
     .facts div:nth-child(3) {
         border-left: none;
+    }
+
+    .contact-us {
+        grid-template-columns: 1fr;
+        padding: 48px 20px;
     }
 }
 
