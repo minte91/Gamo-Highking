@@ -1033,7 +1033,7 @@ footer nav {
     .culture-row,
     .culture-row:nth-child(odd),
     .culture-row:nth-child(even) {
-        flex-direction: column;
+        flex-direction: column-reverse;
         align-items: stretch;
         gap: 20px;
     }
