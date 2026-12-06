@@ -87,7 +87,7 @@ nav a:hover {
     min-height: 100svh;
     padding: 160px 90px 210px;
     position: relative;
-    height: 100vh;
+    /* height: 100vh; */
     width: 100%;
     color: #F7F3E8;
     /* padding: 160px 90px 80px; */
@@ -102,6 +102,8 @@ nav a:hover {
     display: block;
     z-index: -1;
     /* animation: fade-up 1s ease both; */
+    object-fit: cover;
+    object-position: 55% center;
 }
 
 /* dark layer on the photo, darker on the left where the text is */
@@ -489,7 +491,7 @@ h2 {
 }
 
 /* every second row: photo on the left, text on the right */
-.culture-row:nth-child(even) {
+.culture-row:nth-child(odd) {
     flex-direction: row-reverse;
 }
 
@@ -771,10 +773,43 @@ footer nav {
    (order matters: biggest screen first, smallest last)
    ========================================================= */
 
+/* ---------- Very large screens (min 1400px): keep content centered ---------- */
+@media (min-width: 1400px) {
+
+    .about,
+    .destination,
+    .culture,
+    .gallery,
+    .travel,
+    .contact-us,
+    .hero {
+        padding-left: calc((100% - 1240px) / 2);
+        padding-right: calc((100% - 1240px) / 2);
+    }
+
+    .facts {
+        left: calc((100% - 1240px) / 2);
+        right: calc((100% - 1240px) / 2);
+    }
+}
+
 /* ---------- Laptops / large tablets (max 1024px) ---------- */
 @media (max-width: 1024px) {
+
+    /* 7 menu links need less space on this width */
+    header {
+        padding: 14px 20px;
+    }
+
+    header nav {
+        gap: 8px 14px;
+        font-size: 14px;
+    }
+
     .hero {
+        height: auto;
         min-height: 80svh;
+        padding: 150px 48px 210px;
     }
 
     .hero h1 {
@@ -783,8 +818,10 @@ footer nav {
 
     .about,
     .destination,
+    .culture,
     .gallery,
-    .travel {
+    .travel,
+    .contact-us {
         padding: 64px 28px;
     }
 
@@ -796,22 +833,50 @@ footer nav {
         height: auto;
     }
 
+    .culture {
+        gap: 48px;
+    }
+
+    .culture-row {
+        gap: 32px;
+    }
+
+    .culture img {
+        height: 320px;
+    }
+
+    .contact-us {
+        gap: 32px;
+    }
+
     .facts {
         left: 48px;
         right: 48px;
     }
 }
 
+/* ---------- Small tablets: header needs even less space (769px - 860px) ---------- */
+@media (min-width: 769px) and (max-width: 860px) {
+    header nav {
+        gap: 8px 10px;
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+}
+
 /* ---------- Tablets (max 768px) ---------- */
 @media (max-width: 768px) {
 
-    /* Header: logo on top, menu centered below */
+    /* Header: logo left, 3-dash icon right */
     header {
         top: 10px;
         width: 94%;
         border-radius: 28px;
         justify-content: space-between;
-        /* logo left, icon right */
         text-align: left;
         flex-wrap: wrap;
         padding: 8px 12px 8px 20px;
@@ -823,6 +888,7 @@ footer nav {
 
     .logo {
         font-size: 20px;
+        letter-spacing: 2px;
     }
 
     /* The 3-dash icon */
@@ -886,7 +952,7 @@ footer nav {
     }
 
     .menu-toggle:checked~nav {
-        max-height: 400px;
+        max-height: 450px;
         opacity: 1;
         visibility: visible;
         margin-top: 8px;
@@ -897,12 +963,12 @@ footer nav {
         height: auto;
         min-height: 100vh;
         min-height: 100svh;
-        /* The header is now one row, so the hero needs less top space */
         padding: 130px 28px 70px;
     }
 
     .hero-image {
         object-fit: cover;
+        object-position: 55% center;
     }
 
     /* text now spans the full width, so the dark layer is even */
@@ -914,7 +980,19 @@ footer nav {
         font-size: 40px;
     }
 
-    /* Welcome + Culture: image goes under the text, full width */
+    /* quick facts: normal block under the buttons, 2 per row */
+    .facts {
+        position: static;
+        margin-top: 40px;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 24px;
+    }
+
+    .facts div:nth-child(3) {
+        border-left: none;
+    }
+
+    /* Welcome: image goes under the text, full width */
     .about div,
     .about img {
         flex: 1 1 auto;
@@ -946,26 +1024,41 @@ footer nav {
         aspect-ratio: 16 / 10;
     }
 
+    /* Culture: every row stacks, text first and photo under it */
+    .culture {
+        padding: 40px 20px;
+        gap: 40px;
+    }
+
+    .culture-row,
+    .culture-row:nth-child(odd),
+    .culture-row:nth-child(even) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .culture img {
+        flex: none;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Gallery: two photos per row */
+    .photos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Contact: details on top, form under them */
+    .contact-us {
+        grid-template-columns: 1fr;
+        padding: 48px 20px;
+    }
+
     /* Footer: stack the groups */
     .footer-top {
         flex-direction: column;
         gap: 24px;
-    }
-
-    .facts {
-        position: static;
-        margin-top: 40px;
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 24px;
-    }
-
-    .facts div:nth-child(3) {
-        border-left: none;
-    }
-
-    .contact-us {
-        grid-template-columns: 1fr;
-        padding: 48px 20px;
     }
 }
 
@@ -1008,14 +1101,12 @@ footer nav {
 
     .about,
     .destination,
+    .culture,
     .gallery,
-    .travel {
+    .travel,
+    .contact-us {
         padding: 48px 16px;
     }
-
-    /* .about img {
-        height: auto;
-    } */
 
     h2 {
         font-size: 26px;
@@ -1043,15 +1134,6 @@ footer nav {
         aspect-ratio: 1 / 1;
     }
 
-    footer {
-        padding: 36px 16px 16px;
-        text-align: center;
-    }
-
-    footer nav {
-        align-items: center;
-    }
-
     .facts h2 {
         font-size: 30px;
     }
@@ -1064,6 +1146,40 @@ footer nav {
         letter-spacing: 1px;
         font-size: 12px;
     }
+
+    .contact-us-form {
+        padding: 22px 16px;
+    }
+
+    footer {
+        padding: 36px 16px 16px;
+        text-align: center;
+    }
+
+    footer nav {
+        align-items: center;
+    }
+}
+
+/* ---------- Very small phones (max 360px) ---------- */
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .facts p {
+        letter-spacing: 0;
+    }
 }
 
 /* ---------- Touch screens have no hover ---------- */
@@ -1074,7 +1190,7 @@ footer nav {
 
     .photos img:hover {
         transform: none;
-        opacity: 1;
+        box-shadow: none;
     }
 
     .button:hover {
