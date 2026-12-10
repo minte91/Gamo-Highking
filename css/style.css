@@ -73,7 +73,8 @@ nav a:hover {
 
 
 
-.menu-icon {
+.menu-icon,
+.menu-close {
     display: none;
 }
 
@@ -920,6 +921,16 @@ footer nav {
         transform: translateY(-8px) rotate(-45deg);
     }
 
+    /* Close link: covers the X while the menu is open */
+    header:has(#menu:target) .menu-close {
+        display: block;
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+    }
+
     /* Menu: hidden until the icon is tapped */
     header nav {
         flex-direction: column;
@@ -1215,6 +1226,10 @@ footer nav {
 
     footer nav {
         align-items: center;
+    }
+
+    header:has(#menu:target) .menu-close {
+        right: 10px;
     }
 }
 
